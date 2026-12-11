@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local databases, vector stores, and user storage
+server/storage/anythingllm.db
+server/storage/anythingllm.db-journal
+server/storage/lancedb/
+server/storage/documents/
+collector/storage/
+
+# Python / Virtual environments
+v-env
+__pycache__
+
+# OS & Editor files
+.DS_Store
+.idea
+*.bak
+
+# Miscellaneous
+aws_cf_deploy_anything_llm.json
+yarn.lock

@@ -1,0 +1,22 @@
+{
+  "name": "Aether AI",
+  "short_name": "Aether AI",
+  "description": "Private. Local. Instant.",
+  "display": "standalone",
+  "orientation": "portrait",
+  "start_url": "/",
+  "background_color": "#0B0D12",
+  "theme_color": "#0B0D12",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "type": "image/png",
+      "sizes": "256x256"
+    }
+  ]
+}

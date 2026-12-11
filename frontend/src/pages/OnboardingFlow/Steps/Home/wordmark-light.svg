@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="40" viewBox="0 0 172 40" fill="none">
+  <defs>
+    <linearGradient id="aetherTitaniumDark" x1="6" y1="36" x2="34" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="1" stop-color="#0B0D12"/>
+    </linearGradient>
+  </defs>
+  <path d="M8 34 L20 7.5 L32 34" stroke="url(#aetherTitaniumDark)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="20" cy="25" r="3.4" fill="#0B0D12"/>
+  <text x="44" y="27.5" fill="#0B0D12" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="-0.4">Aether<tspan fill="#64748B" font-weight="500" dx="6">AI</tspan></text>
+</svg>

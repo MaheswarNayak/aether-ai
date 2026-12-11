@@ -1,0 +1,101 @@
+import System from "@/models/system";
+import paths from "@/utils/paths";
+import {
+  BookOpen,
+  DiscordLogo,
+  GithubLogo,
+  Briefcase,
+  Envelope,
+  Globe,
+  HouseLine,
+  Info,
+  LinkSimple,
+} from "@phosphor-icons/react";
+import React, { useEffect, useState } from "react";
+import SettingsButton from "../SettingsButton";
+import { isMobile } from "react-device-detect";
+import { Tooltip } from "react-tooltip";
+
+export const MAX_ICONS = 3;
+export const ICON_COMPONENTS = {
+  BookOpen: BookOpen,
+  DiscordLogo: DiscordLogo,
+  GithubLogo: GithubLogo,
+  Envelope: Envelope,
+  LinkSimple: LinkSimple,
+  HouseLine: HouseLine,
+  Globe: Globe,
+  Briefcase: Briefcase,
+  Info: Info,
+};
+
+const ICON_BUTTON =
+  "aether-icon-btn flex w-fit h-fit p-2 rounded-full bg-theme-sidebar-footer-icon hover:bg-theme-sidebar-footer-icon-hover";
+
+export default function Footer() {
+  const [footerData, setFooterData] = useState(false);
+
+  useEffect(() => {
+    async function fetchFooterData() {
+      const { footerData } = await System.fetchCustomFooterIcons();
+      setFooterData(footerData);
+    }
+    fetchFooterData();
+  }, []);
+
+  // wait for some kind of non-false response from footer data first
+  // to prevent pop-in.
+  if (footerData === false) return null;
+
+  // Operator-defined footer icons (configured in Settings > Interface) still win.
+  const customIcons = Array.isArray(footerData) ? footerData : [];
+
+  return (
+    <div className="flex justify-center mb-2">
+      <div className="flex space-x-3">
+        {customIcons.length > 0 ? (
+          customIcons.map((item, index) => (
+            <a
+              key={index}
+              href={item.url}
+              target="_blank"
+              rel="noreferrer"
+              className={ICON_BUTTON}
+            >
+              {React.createElement(
+                ICON_COMPONENTS?.[item.icon] ?? ICON_COMPONENTS.Info,
+                {
+                  weight: "fill",
+                  className: "h-5 w-5",
+                  color: "var(--theme-sidebar-footer-icon-fill)",
+                }
+              )}
+            </a>
+          ))
+        ) : (
+          <a
+            href={paths.github()}
+            target="_blank"
+            rel="noreferrer"
+            className={ICON_BUTTON}
+            aria-label="GitHub"
+            data-tooltip-id="footer-item"
+            data-tooltip-content="GitHub"
+          >
+            <GithubLogo
+              weight="fill"
+              className="h-5 w-5 text-white light:text-slate-800"
+            />
+          </a>
+        )}
+        {!isMobile && <SettingsButton />}
+      </div>
+      <Tooltip
+        id="footer-item"
+        place="top"
+        delayShow={300}
+        className="tooltip !text-xs z-99"
+      />
+    </div>
+  );
+}
